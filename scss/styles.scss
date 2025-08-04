@@ -1,26 +1,31 @@
-@import url(https://fonts.googleapis.com/css?family=Bitter:400,400italic,700);
+$bg: #f7f7f7;
+$ink: #16222a;
+$brand: #e7f3da;
 
-//Colors:
-/*---------
-rgb(255,255,255)
-rgb(0,0,0)
-rgba(0,0,0,0.5)
-rgba(0,0,0,0.24)
-rgb(22, 34, 42)
-rgb(58, 96, 115)
+*{box-sizing:border-box}
+body{margin:0;background:$bg;color:$ink;font-family:"Bitter",serif}
 
+.main-wrapper{max-width:1100px;margin:0 auto;padding:24px}
 
-//Fonts:
-Bitter
-FontAwesome
-
-----------*/
-
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-  font-family: "Bitter";
+.header{display:flex;flex-wrap:wrap;align-items:center;gap:16px;justify-content:space-between;margin-bottom:20px;
+  h1{margin:0;font-size:28px}
+  .actions{display:flex;align-items:center;gap:12px;
+    input{padding:10px 12px;border:1px solid rgba(0,0,0,.24);border-radius:6px;min-width:220px}
+    .cart{background:$brand;padding:8px 12px;border-radius:20px}
+  }
 }
 
-$max-width: 80em;
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:18px}
+.card{background:#fff;border:1px solid rgba(0,0,0,.1);border-radius:10px;overflow:hidden;display:flex;flex-direction:column;
+  .thumb{aspect-ratio:4/3;background:#eee;display:grid;place-items:center;
+    img{width:100%;height:100%;object-fit:cover;display:block}
+  }
+  .info{padding:12px;display:flex;align-items:center;justify-content:space-between;gap:8px;
+    h3{font-size:16px;line-height:1.2;margin:0;flex:1}
+    button{border:1px solid rgba(0,0,0,.24);background:$brand;padding:8px 10px;border-radius:6px;cursor:pointer}
+  }
+}
+
+@media (max-width:640px){
+  .header .actions input{min-width:140px}
+}
